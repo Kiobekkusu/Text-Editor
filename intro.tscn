@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://doqrhswmgykp1"]
+
+[ext_resource type="Script" uid="uid://n1rqcgfa0gkw" path="res://intro.gd" id="1_ayt76"]
+[ext_resource type="FontFile" uid="uid://clmjg56fwtkks" path="res://Happy School.ttf" id="1_s2ta7"]
+[ext_resource type="AudioStream" uid="uid://e36sgw7mwivy" path="res://paigeypaper.ogg" id="3_7a8ye"]
+[ext_resource type="Texture2D" uid="uid://b8svhbmip4iba" path="res://xdxdxd.png" id="4_0a7ni"]
+[ext_resource type="Texture2D" uid="uid://bx5af4smfyxin" path="res://icon_color.png" id="5_y72e6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ayt76"]
+font = ExtResource("1_s2ta7")
+font_size = 80
+
+[node name="ControlIntro" type="Control" unique_id=1959746780]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ayt76")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=912506268]
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 600.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=584257798]
+stream = ExtResource("3_7a8ye")
+
+[node name="Engine" type="Label" parent="." unique_id=493983799]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 400.0
+offset_right = 943.0
+offset_bottom = 502.0
+text = "With Godot Engine :3"
+label_settings = SubResource("LabelSettings_ayt76")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=243375307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -80.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+use_top_left = true
+
+[node name="Author" type="Label" parent="CenterContainer" unique_id=1522739175]
+layout_mode = 2
+text = "BY Kiovex"
+label_settings = SubResource("LabelSettings_ayt76")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Xdxdxd" type="Sprite2D" parent="CenterContainer" unique_id=230448666]
+position = Vector2(-81, 109)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_0a7ni")
+
+[node name="IconColor" type="Sprite2D" parent="CenterContainer" unique_id=1994625650]
+position = Vector2(76, 111)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("5_y72e6")

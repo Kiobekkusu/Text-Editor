@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bpdipotyopqwa"]
+
+[ext_resource type="Script" uid="uid://cewuwwrxr864e" path="res://app.gd" id="1_glv2v"]
+[ext_resource type="Texture2D" uid="uid://dbtmhwsc1u6xp" path="res://8c9d983a9d10eadfb54dfa993ae80af8.jpg" id="2_uu6xs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvktn"]
+bg_color = Color(0, 0, 0.047058824, 0.8745098)
+
+[sub_resource type="Theme" id="Theme_uu6xs"]
+Panel/styles/panel = SubResource("StyleBoxFlat_wvktn")
+
+[node name="Control" type="Control" unique_id=1644786514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_uu6xs")
+script = ExtResource("1_glv2v")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1361527108]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15284178, 0.15286079, 0.22332391, 1)
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=1528977971]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -31.000008
+offset_top = 8.000002
+offset_right = 37.888916
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+pivot_offset = Vector2(540, 300)
+
+[node name="OpenFileDialog" type="FileDialog" parent="." unique_id=958163713]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 1
+size = Vector2i(800, 480)
+file_mode = 0
+display_mode = 1
+access = 2
+
+[node name="SaveFileDialog" type="FileDialog" parent="." unique_id=1814929505]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(800, 480)
+display_mode = 1
+access = 2
+
+[node name="MenuHelp" type="MenuButton" parent="." unique_id=456390379]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 3.0
+offset_right = 164.0
+offset_bottom = 34.0
+text = "Help"
+
+[node name="MenuButtonFile" type="MenuButton" parent="." unique_id=73430691]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 86.0
+offset_bottom = 34.0
+text = "File"
+
+[node name="AboutWindow" type="Window" parent="." unique_id=547669650]
+disable_3d = true
+handle_input_locally = false
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(600, 300)
+visible = false
+unresizable = true
+
+[node name="Label" type="Label" parent="AboutWindow" unique_id=568760163]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hello, this is a program text editor very simple, so, any problem contact me.
+Discord: kiobekkusu
+
+enjoy :3."
+
+[node name="XD" type="Sprite2D" parent="AboutWindow" unique_id=1780374970]
+position = Vector2(310, 213)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_uu6xs")
+
+[node name="relleno" type="Label" parent="AboutWindow" unique_id=1882878020]
+offset_left = 168.0
+offset_top = 115.0
+offset_right = 451.0
+offset_bottom = 138.0
+text = "made by: con las patas de roskler XD"
+
+[connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
+[connection signal="file_selected" from="SaveFileDialog" to="." method="_on_save_file_dialog_file_selected"]
+[connection signal="close_requested" from="AboutWindow" to="." method="_on_about_window_close_requested"]
